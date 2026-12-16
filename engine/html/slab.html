@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Dot;src:url(../fonts/Doto-Black.ttf)}
+@font-face{font-family:PFDisplay;src:url(../fonts/Playfair-Black.ttf)}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-Bold.ttf)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(160deg,#2a3650 0%,#1c2537 55%,#161d2c 100%);color:#e9e3d4;position:relative}
+body:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px);pointer-events:none}
+.chip{position:absolute;left:6%;top:12%;width:11%;height:17%;border-radius:1.2vw;background:linear-gradient(135deg,#f6cf72,#c98d2c);box-shadow:inset 0 0 0 .25vw rgba(90,50,0,.35)}
+.chip:before,.chip:after{content:"";position:absolute;background:rgba(90,50,0,.35)}
+.chip:before{left:48%;top:0;bottom:0;width:.3vw}.chip:after{top:48%;left:0;right:0;height:.3vw}
+.k{position:absolute;left:21%;top:12.5%;font:5.2vw Dot;letter-spacing:.05em;color:#e8e1cf}
+.k2{position:absolute;left:21%;top:22.5%;font:4.2vw Dot;color:#c9b48c;letter-spacing:.08em}
+.rule{position:absolute;left:6%;right:6%;top:39%;height:.25vw;background:linear-gradient(90deg,rgba(240,180,80,.7),rgba(240,180,80,.1))}
+.lbl{position:absolute;left:6%;top:47%;font:4.4vw Dot;color:#b7b0a0;letter-spacing:.1em}
+.big{position:absolute;left:5.5%;top:56%;font:10.2vw PFDisplay;color:#f1e7cf;letter-spacing:-.01em;white-space:nowrap}
+.big b{color:#f0b450;font-weight:inherit}
+.foot{position:absolute;left:6%;bottom:6%;font:4vw Dot;color:#e8635a;letter-spacing:.06em}
+</style></head><body>
+<div class="chip" id="chip"></div>
+<div class="k" id="k">CHECKING ACCOUNT</div><div class="k2" id="k2">•••• 4410</div>
+<div class="rule"></div>
+<div class="lbl" id="lbl">AVAILABLE BALANCE</div>
+<div class="big" id="big"><b>$</b>1,600,000</div>
+<div class="foot" id="foot"></div>
+<script>
+function fitW(el,maxW){let fs=parseFloat(getComputedStyle(el).fontSize);el.style.whiteSpace='nowrap';el.style.display='inline-block';
+ let n=0;while(el.getBoundingClientRect().width>maxW&&fs>4&&n++<200){fs*=0.97;el.style.fontSize=fs+'px';}}
+
+const q=new URLSearchParams(location.search), set=(id,v)=>{if(v!==null)document.getElementById(id).innerHTML=v};
+set('k',q.get('k'));set('k2',q.get('k2'));set('lbl',q.get('lbl'));set('foot',q.get('foot'));
+if(q.get('big'))document.getElementById('big').innerHTML=q.get('big').replace(/^([$€£₹])/,'<b>$1</b>');
+for(const id of ['k','k2','lbl','big','foot']){const e=document.getElementById(id);fitW(e,innerWidth*(id==='k'||id==='k2'?(q.get('nochip')?0.86:0.72):0.88));}
+if(q.get('nochip')){for(const id of ['k','k2']){document.getElementById(id).style.left='6%';}}
+if(q.get('nochip'))document.getElementById('chip').style.display='none';
+</script></body></html>

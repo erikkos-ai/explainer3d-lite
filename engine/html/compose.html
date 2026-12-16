@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Dot;src:url(../fonts/Doto-Black.ttf)}
+@font-face{font-family:PFDisplay;src:url(../fonts/Playfair-Black.ttf)}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-Bold.ttf)}
+@font-face{font-family:Ital;src:url(../fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:Wide;src:url(../fonts/Unbounded.ttf);font-weight:200 900}
+:root{--acc:#f3b44e;--amber:#f3b44e;--white:#f3efe6;--red:#ee5f55;--green:#52d39a;--u:calc(var(--h)/100)}
+html,body{margin:0;background:#000;overflow:hidden}
+#st{position:relative;width:var(--w);height:var(--h);overflow:hidden;background:#0d121c}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#fx{position:absolute;inset:0;pointer-events:none}
+.t{position:absolute;white-space:pre;line-height:1}
+.dot{font-family:Dot;letter-spacing:.08em;text-shadow:0 0 calc(var(--u)*.9) currentColor,0 0 calc(var(--u)*2.6) rgba(0,0,0,.55)}
+.ser{font-family:PFDisplay,serif;letter-spacing:-.01em;text-shadow:0 calc(var(--u)*.4) calc(var(--u)*2.2) rgba(0,0,0,.55)}
+.mono{font-family:Mono}
+.lab{font-family:Mono;letter-spacing:.14em;text-shadow:0 0 calc(var(--u)*1.2) rgba(0,0,0,.75)}
+.mark{color:var(--red);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+#shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(62% 58% at 0% 100%,rgba(4,6,12,.72),rgba(4,6,12,0) 70%),radial-gradient(58% 48% at 0% 0%,rgba(4,6,12,.55),rgba(4,6,12,0) 70%)}
+.ch{display:inline-block;min-width:.1em}
+.ital{font-family:Ital;letter-spacing:0;text-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.6) rgba(0,0,0,.6)}
+.wide{font-family:Wide;font-weight:800;letter-spacing:-.01em;text-shadow:0 calc(var(--u)*.4) calc(var(--u)*2.4) rgba(0,0,0,.55)}
+.kick{font-family:Mono;letter-spacing:.16em;padding-bottom:calc(var(--u)*.9);border-bottom:max(1px,calc(var(--u)*.14)) solid var(--acc)}
+.src{font-family:Mono;letter-spacing:.08em;color:#9aa3ad;text-shadow:0 0 calc(var(--u)*1) rgba(0,0,0,.8)}
+.hbox{background:rgba(6,9,15,.72);padding:.12em .32em .16em;border-radius:.12em;box-shadow:0 .1em .5em rgba(0,0,0,.5)}
+.veil{inset:0!important;transform:none!important;background:rgba(6,9,15,.84)}
+.acc{color:var(--acc)}.grey{color:#9aa3ad}
+.amber{color:var(--amber)}.white{color:var(--white)}.red{color:var(--red)}.green{color:var(--green)}
+</style></head><body><div id="st"><img id="bg"><div id="shade"></div><div id="tx"></div><canvas id="fx"></canvas></div>
+<script>
+// compose.html?plan=../../stories/x/plan.json&q=final&w=1920&h=1080
+const Q=new URLSearchParams(location.search), W=+Q.get('w')||1920, H=+Q.get('h')||1080, QUAL=Q.get('q')||'final';
+const st=document.getElementById('st'); st.style.setProperty('--w',W+'px'); st.style.setProperty('--h',H+'px');
+document.documentElement.style.setProperty('--h',H+'px');
+const u=H/100, bg=document.getElementById('bg'), tx=document.getElementById('tx'), fx=document.getElementById('fx');
+fx.width=W; fx.height=H; const g=fx.getContext('2d');
+let PLAN=null, BASE=''; window.DURATION=0;
+const rnd=s=>{s=Math.sin(s*12.9898)*43758.5453;return s-Math.floor(s)};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+
+// ---- text styles (sizes in % of frame height) --------------------------------------------------------
+// style: date (amber dot, small) | place (white serif, big) | led (white dot label) | sub (amber dot small)
+//        red (red dot label) | big (serif number, amber currency) | tip (amber serif numeral) | title (centred dot)
+//        credit (tiny mono) | green (green dot)
+const STY={
+ date:{cls:'dot amber',size:6.0}, place:{cls:'ser white',size:13.5}, led:{cls:'lab white',size:5.2},
+ sub:{cls:'lab amber',size:3.3}, red:{cls:'lab red',size:5.2}, green:{cls:'lab amber',size:5.2},
+ big:{cls:'ser white',size:19}, tip:{cls:'ser amber',size:18}, title:{cls:'lab white',size:5.2},
+ credit:{cls:'mono white',size:1.55}, label:{cls:'lab white',size:3.9},
+ say:{cls:'ital white',size:6.4},            // narration line: "first half | second half in accent"
+ num:{cls:'wide acc',size:13},               // giant accent number (add "count": true to roll up from 0)
+ head:{cls:'ser white hbox',size:8.5},           // 1-3 word headline
+ kicker:{cls:'kick acc',size:2.1},           // small tracked label with an accent underline
+ src:{cls:'src',size:2.6},                   // "(REUTERS, 2016)" under a stat
+ sources:{cls:'src',size:1.75},              // end card source list (use \n between lines)
+ brand:{cls:'wide white',size:5.0},
+ veil:{cls:'veil',size:1}                    // darkens the whole frame (end card backdrop)           // end card brand, the full stop in the accent
+};
+const POS={tl:[6,9,'l'],tr:[94,9,'r'],bl:[6,80,'l'],br:[94,80,'r'],c:[50,44,'c'],tc:[50,10,'c'],bc:[50,80,'c'],ml:[6,44,'l'],mr:[94,44,'r']};
+function place(el,t){
+  if(t.style==='veil') return;
+  const [x,y,al]=t.xy? [t.xy[0],t.xy[1],t.align||'l'] : POS[t.pos||'tl'];
+  el.style.top=(y+(t.dy||0))+'%';
+  if(al==='l'){el.style.left=x+'%';el.style.transform='';}
+  else if(al==='r'){el.style.right=(100-x)+'%';el.style.transform='';}
+  else {el.style.left=x+'%';el.style.transform='translateX(-50%)';el.style.textAlign='center';}
+}
+function build(){
+  tx.innerHTML='';
+  for(const [i,t] of PLAN.texts.entries()){
+    const s=STY[t.style]||STY.led, el=document.createElement('div'); el.className='t '+s.cls+(t.color?' '+t.color:'');
+    el.style.fontSize=(s.size*(t.scale||1)*u)+'px'; t._el=el; t._i=i;
+    let html=t.text;
+    if(t.style==='big'||t.style==='place'||t.style==='tip') html=html.replace(/^([$€£₹])/,'<span class="amber">$1</span>');
+    if(t.style==='say'||t.style==='head') html=html.replace(/\s*\|\s*(.*)$/,(m,b)=>(t.style==='say'?'\n':' ')+`<span class="acc">${b}</span>`);
+    if(!s.cls.includes('dot')) html=html.replace(/\[(.+?)\]/g,'<span class="mark">$1</span>');
+    if(t.style==='brand') html=html.replace(/\.$/,'<span class="acc">.</span>');
+    if(t.style==='sources') el.style.lineHeight='1.55';
+    if(t.count){ el._fmt=t.text; }
+    if(t.style==='veil'){ html=''; }
+    if(s.cls.includes('dot')) html=[...t.text].map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
+    el.innerHTML=html; place(el,t); tx.appendChild(el);
+  }
+}
+function textAt(t){
+  for(const o of PLAN.texts){
+    const el=o._el, a=t-o.t0, b=o.t1-t, isDot=el.classList.contains('dot');
+    if(a<0||b<=0.5/PLAN.fps){el.style.opacity=0;continue}
+    if(isDot){
+      // letters flicker on in a scattered order over ~0.45 s; flicker off over the last 0.2 s
+      const chs=el.children, n=chs.length, on=o.typing??0.45;
+      for(let k=0;k<n;k++){
+        const ts=(k/n)*on;   // letters come on left to right
+        let v=a<ts?0:(a<ts+0.09? (rnd(k+Math.floor(a*48))>0.5?1:0.25):1);
+        if(b<0.09) v=0;      // clean off, no decay
+        chs[k].style.opacity=v;
+      }
+      el.style.opacity=1;
+    } else {
+      const k=ease(a/0.35)*(o.t1>=PLAN.dur-0.05?1:ease(b/0.25));   // the end card never fades out
+      el.style.opacity=k; el.style.filter=`blur(${(1-ease(a/0.35))*u*0.6}px)`;
+      if(el._fmt){ const m=el._fmt.match(/[\d][\d,.]*/); if(m){ const tgt=parseFloat(m[0].replace(/,/g,'')), dec=(m[0].split('.')[1]||'').length;
+        const v=tgt*(1-Math.pow(1-clamp(a/(o.countDur||1.0)),3)); let str=v.toFixed(dec); if(m[0].includes(',')) str=Number(str).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+        el.innerHTML=el._fmt.replace(m[0],str).replace(/^([$€£₹])/,'<span class="amber">$1</span>'); } }
+      el.style.marginTop=((1-ease(a/0.5))*u*1.2)+'px';
+    }
+  }
+}
+// ---- grain + vignette + (optional) letterbox ---------------------------------------------------------
+const GW=Math.round(W/2), GH=Math.round(H/2), gc=document.createElement('canvas'); gc.width=GW; gc.height=GH; const gg=gc.getContext('2d'); const gid=gg.createImageData(GW,GH);
+function fxAt(f){
+  g.clearRect(0,0,W,H);
+  let s=f*9301+49297;
+  for(let i=0;i<gid.data.length;i+=4){ s=(s*1103515245+12345)&0x7fffffff; const v=(s>>16)&255; gid.data[i]=gid.data[i+1]=gid.data[i+2]=v; gid.data[i+3]=6; }
+  gg.putImageData(gid,0,0); g.globalCompositeOperation='overlay'; g.drawImage(gc,0,0,W,H); g.globalCompositeOperation='source-over';
+  const vg=g.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.95); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.3)');
+  g.fillStyle=vg; g.fillRect(0,0,W,H);
+}
+function frameFile(fr){
+  for(const s of PLAN.shots){ if(fr>=s.f0 && fr<s.f0+s.frames) return `${BASE}render/${QUAL}/${s.uid}/f_${String(fr-s.f0+1).padStart(4,'0')}.png`; }
+  const s=PLAN.shots[PLAN.shots.length-1]; return `${BASE}render/${QUAL}/${s.uid}/f_${String(s.frames).padStart(4,'0')}.png`;
+}
+window.seek=async t=>{
+  const fr=Math.round(t*PLAN.fps);
+  const src=frameFile(fr);
+  if(bg.getAttribute('src')!==src){ await new Promise(r=>{bg.onload=r;bg.onerror=()=>{console.error('missing '+src);r()};bg.src=src;}); }
+  textAt(fr/PLAN.fps); fxAt(fr);
+};
+(async()=>{
+  const p=Q.get('plan'); BASE=p.replace(/plan\.json$/,'');
+  PLAN=await (await fetch(p)).json(); window.DURATION=PLAN.frames/PLAN.fps; window.FPS=PLAN.fps;
+  const ACC={amber:'#f3b44e',orange:'#ff8a3d',cyan:'#33c6ff',lime:'#b6e85a',violet:'#b58cff',red:'#ee5f55',green:'#52d39a',teal:'#3fd0c0'};
+  document.documentElement.style.setProperty('--acc', ACC[PLAN.accent]||PLAN.accent||'#f3b44e');
+  await document.fonts.load('10px Dot'); await document.fonts.load('10px PFDisplay'); await document.fonts.load('10px Mono'); await document.fonts.load('10px Ital'); await document.fonts.load('800 10px Wide');
+  build(); window.READY=true;
+})();
+</script></body></html>

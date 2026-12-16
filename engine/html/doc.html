@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Dot;src:url(../fonts/Doto-Black.ttf)}
+@font-face{font-family:PFDisplay;src:url(../fonts/Playfair-Black.ttf)}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-Bold.ttf)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#ece3cf;color:#3b352c;font-family:Mono;position:relative}
+body.navy{background:linear-gradient(160deg,#2a3650,#1b2335);color:#d9d2c1}
+body:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.25),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px);pointer-events:none}
+body.navy:before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 2px,transparent 2px 7px)}
+.pad{position:absolute;inset:min(6%,6vw) 7%}
+.hd{font:3.4vw Dot;letter-spacing:.12em;opacity:.85}
+.ttl{font:7vw PFDisplay;margin:1.5vw 0 2vw;letter-spacing:-.01em}
+.rule{height:.3vw;background:currentColor;opacity:.25;margin:1.6vw 0}
+.row{font:2.6vw Mono;line-height:1.75;white-space:pre;display:flex;align-items:baseline;gap:2vw;padding:0 .8vw;border-radius:.6vw}
+.row .k{opacity:.55;min-width:28%}
+.hl{background:rgba(240,180,80,.45)} .navy .hl{background:rgba(240,180,80,.22);color:#f3c06a}
+.red{background:rgba(226,80,70,.28);color:#b0261d} .navy .red{color:#ff7a6e}
+.circ{outline:.45vw solid #d8352a;outline-offset:.4vw;border-radius:2vw}
+.ring{display:inline-block;color:#c8231a;outline:.4vw solid #d8352a;outline-offset:.12vw;border-radius:50%;padding:0 .2vw}
+.uline{text-decoration:underline;text-decoration-color:#d8352a;text-decoration-thickness:.35vw;text-underline-offset:.5vw}
+.big{font:7.4vw PFDisplay}
+.stripN{font:2.7vw Mono;line-height:2.05;white-space:pre}
+.dot{font-family:Dot;letter-spacing:.06em}
+.mark{position:absolute;right:7%;top:6%;font:3vw Dot;opacity:.6}
+</style></head><body><div class="pad" id="p"></div><div class="mark" id="m"></div>
+<script>
+// ?d={"theme":"cream|navy","hd":"...","ttl":"...","rows":[["k","v","hl|red|circ"],...],"mark":"MT103"}
+const q=new URLSearchParams(location.search), d=JSON.parse(q.get('d')||'{}');
+if(d.theme==='navy')document.body.classList.add('navy');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let h='';
+if(d.hd)h+=`<div class="hd">${esc(d.hd)}</div>`;
+if(d.ttl)h+=`<div class="ttl">${esc(d.ttl)}</div><div class="rule"></div>`;
+for(const r of d.rows||[]){ const [k,v,c]=r; h+=`<div class="row ${c||''}"><span class="k">${esc(k)}</span><span>${(c||'').includes('raw')?v:esc(v)}</span></div>`; }
+if(d.strip)h+=`<div class="stripN">${d.strip.map(l=>l.hl?`<span class="hl">${esc(l.t)}</span>`:esc(l.t??l)).join('\n')}</div>`;
+document.getElementById('p').innerHTML=h; document.getElementById('m').textContent=d.mark||'';
+</script></body></html>

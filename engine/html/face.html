@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Dot;src:url(../fonts/Doto-Black.ttf)}
+@font-face{font-family:PFDisplay;src:url(../fonts/Playfair-Black.ttf)}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-Bold.ttf)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;color:var(--c,#f3b44e)}
+.ic{font:38vh PFDisplay;line-height:1}
+.ic svg{width:44vh;height:44vh;stroke:currentColor;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.l1{font:9vh Dot;letter-spacing:.1em;color:#efe8d8;text-align:center}
+.l2{font:7vh Dot;letter-spacing:.1em;color:var(--c,#f3b44e);text-align:center}
+.solid{background:var(--bg,#e9dfc8);position:absolute;inset:0;border-radius:6vh}
+.solid ~ .c .l1{color:#2b2620}
+.dark .l1{color:#efe8d8!important}
+</style></head><body><div id="bg"></div><div class="c"><div class="ic" id="ic"></div><div class="l1" id="l1"></div><div class="l2" id="l2"></div></div>
+<script>
+function fitW(el,maxW){let fs=parseFloat(getComputedStyle(el).fontSize);el.style.whiteSpace='nowrap';el.style.display='inline-block';
+ let n=0;while(el.getBoundingClientRect().width>maxW&&fs>4&&n++<200){fs*=0.97;el.style.fontSize=fs+'px';}}
+
+// face.html?ic=bank|lock|server|pc|skull|globe|doc|check|x|clock|chip|<text>&l1=..&l2=..&c=%23f3b44e&bg=%23e9dfc8&solid=1
+const Q=new URLSearchParams(location.search);
+const I={
+ bank:'<svg viewBox="0 0 100 100"><path d="M10 38 50 14 90 38Z"/><path d="M18 44v34M34 44v34M50 44v34M66 44v34M82 44v34M10 86h80"/></svg>',
+ lock:'<svg viewBox="0 0 100 100"><rect x="22" y="44" width="56" height="44" rx="6"/><path d="M34 44V32a16 16 0 0 1 32 0v12M50 60v12"/></svg>',
+ server:'<svg viewBox="0 0 100 100"><rect x="18" y="12" width="64" height="22" rx="3"/><rect x="18" y="39" width="64" height="22" rx="3"/><rect x="18" y="66" width="64" height="22" rx="3"/><path d="M28 23h2M28 50h2M28 77h2M60 23h12M60 50h12M60 77h12"/></svg>',
+ pc:'<svg viewBox="0 0 100 100"><rect x="12" y="16" width="76" height="50" rx="4"/><path d="M36 84h28M50 66v18"/></svg>',
+ skull:'<svg viewBox="0 0 100 100"><path d="M24 58c-6-30 10-44 26-44s32 14 26 44l-6 4v14H30V62Z"/><circle cx="39" cy="46" r="7"/><circle cx="61" cy="46" r="7"/><path d="M44 76v-8M56 76v-8"/></svg>',
+ globe:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/><path d="M14 50h72M50 14c-14 18-14 54 0 72M50 14c14 18 14 54 0 72"/></svg>',
+ doc:'<svg viewBox="0 0 100 100"><path d="M26 10h34l16 16v64H26Z"/><path d="M60 10v16h16M36 46h28M36 58h28M36 70h18"/></svg>',
+ check:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/><path d="M34 52l11 11 22-24"/></svg>',
+ x:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/><path d="M36 36l28 28M64 36 36 64"/></svg>',
+ clock:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/><path d="M50 28v22l14 10"/></svg>',
+ send:'<svg viewBox="0 0 100 100"><path d="M14 50 86 18 70 84 50 60Z"/><path d="M50 60 86 18"/></svg>',
+};
+const ic=Q.get('ic')||''; document.getElementById('ic').innerHTML=I[ic]||ic;
+document.getElementById('l1').textContent=Q.get('l1')||''; document.getElementById('l2').textContent=Q.get('l2')||'';
+if(Q.get('icf')==='dot'){const e=document.getElementById('ic');e.style.fontFamily='Dot';e.style.letterSpacing='.06em';}
+if(Q.get('c'))document.documentElement.style.setProperty('--c',Q.get('c'));
+if(Q.get('l1c'))document.getElementById('l1').style.color=Q.get('l1c');
+if(Q.get('solid')){document.getElementById('bg').className='solid'; if((Q.get('bg')||'').match(/^#[0-3]/))document.body.classList.add('dark'); if(Q.get('bg'))document.documentElement.style.setProperty('--bg',Q.get('bg'));}
+if(!Q.get('l1')&&!Q.get('l2'))document.getElementById('ic').style.fontSize='60vh';
+for(const id of ['ic','l1','l2']){const e=document.getElementById(id); if(!e.querySelector('svg')) fitW(e,innerWidth*0.86);}
+</script></body></html>
