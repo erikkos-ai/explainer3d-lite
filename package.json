@@ -1,0 +1,3 @@
+{ "name": "explainer3d", "version": "1.0.0", "private": true, "type": "module",
+  "description": "Cinematic 3D explainer Shorts: dark photoreal Blender scenes, LED dot-matrix text, one story told in props.",
+  "dependencies": { "playwright": "^1.65.1" } }

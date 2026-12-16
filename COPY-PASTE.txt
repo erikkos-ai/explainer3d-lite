@@ -1,0 +1,19 @@
+EXPLAINER3D LITE: prompts you can paste into your AI tool
+(Claude Code, OpenCode, Antigravity...). Put the skill folder in your skills folder first.
+
+1) FIRST RUN, to check that everything works
+Use the explainer3d lite skill. Install what it needs, then render the orbiter example at draft quality and show me the video.
+
+2) A NEW STORY
+Use the explainer3d lite skill. Make a 40-second cinematic 3D explainer about a true story: <your story>. Research it first and give me 3 sources and the real numbers. Then show me the beat list and the shot list before you render anything.
+
+3) CHECK THE LOOK BEFORE RENDERING
+Render one still per shot and show me the contact sheet at full size. Fix every shot where the key words are unreadable, cropped, out of focus or lost in the light bars.
+
+4) FINAL QUALITY
+Render the final version (1600x900, scaled to 1080p), with the music, and check the length, the last frame and the audio peaks before you show me.
+
+5) CHANGE THE COLOUR
+Make this film's accent colour <amber / cyan / orange / violet>: the light bars, the numbers and the end card.
+
+Story ideas that work well: a costly typo, a units mix-up, a heist, a near miss, a strange law, "the night X almost happened".
