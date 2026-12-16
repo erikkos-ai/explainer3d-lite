@@ -1,0 +1,114 @@
+{
+ "status.png": {
+  "html": "slab",
+  "w": 1400,
+  "h": 860,
+  "q": {
+   "k": "MARS CLIMATE ORBITER",
+   "k2": "MISSION STATUS",
+   "lbl": "ORBIT INSERTION",
+   "big": "T-00:04:12",
+   "foot": "NASA / JPL  \u00b7  23.09.1999",
+   "nochip": "1"
+  }
+ },
+ "lost.png": {
+  "html": "face",
+  "w": 600,
+  "h": 800,
+  "transparent": true,
+  "q": {
+   "ic": "x",
+   "l1": "SIGNAL",
+   "l2": "LOST",
+   "c": "#ee5f55"
+  }
+ },
+ "ok.png": {
+  "html": "face",
+  "w": 600,
+  "h": 800,
+  "transparent": true,
+  "q": {
+   "ic": "check",
+   "l1": "SIGNAL",
+   "l2": "OK",
+   "c": "#33c6ff"
+  }
+ },
+ "doc_a.png": {
+  "html": "doc",
+  "w": 1400,
+  "h": 1000,
+  "d": {
+   "theme": "cream",
+   "hd": "TEAM A  /  GROUND SOFTWARE",
+   "ttl": "Thruster output",
+   "rows": [
+    [
+     "FILE",
+     "SM_FORCES"
+    ],
+    [
+     "IMPULSE",
+     "4.45",
+     "hl"
+    ],
+    [
+     "UNIT",
+     "POUND-SECONDS",
+     "red"
+    ],
+    [
+     "SENT",
+     "DAILY"
+    ]
+   ],
+   "mark": "LB\u00b7S"
+  }
+ },
+ "doc_b.png": {
+  "html": "doc",
+  "w": 1400,
+  "h": 1000,
+  "d": {
+   "theme": "navy",
+   "hd": "TEAM B  /  NAVIGATION",
+   "ttl": "Thruster input",
+   "rows": [
+    [
+     "FILE",
+     "SM_FORCES"
+    ],
+    [
+     "IMPULSE",
+     "4.45",
+     "hl"
+    ],
+    [
+     "UNIT",
+     "NEWTON-SECONDS",
+     "red"
+    ],
+    [
+     "EXPECTED",
+     "SI UNITS"
+    ]
+   ],
+   "mark": "N\u00b7S"
+  }
+ },
+ "cost.png": {
+  "html": "slab",
+  "w": 1400,
+  "h": 860,
+  "q": {
+   "k": "MISSION COST",
+   "k2": "ORBITER + LANDER PROGRAM",
+   "lbl": "TOTAL",
+   "big": "$327.6M",
+   "foot": "LOST  \u00b7  30.09.1999",
+   "nochip": "1"
+  }
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "title": "Lost to a unit",
+ "aspect": [
+  16,
+  9
+ ],
+ "accent": "cyan",
+ "gap": 0.14,
+ "mood": "tense",
+ "voices": {
+  "en": {
+   "engine": "edge",
+   "voice": "en-US-AndrewNeural",
+   "rate": "+0%"
+  }
+ },
+ "sources": [
+  "NASA JPL, Mars Climate Orbiter Mishap Investigation Board Phase I Report, 10 Nov 1999",
+  "NASA press release 99-134, 30 Sep 1999"
+ ],
+ "beats": [
+  {
+   "key": "hook",
+   "en": "September the twenty-third, 1999. After nine months in space, a NASA probe reaches Mars.",
+   "shots": [
+    {
+     "id": "probe"
+    },
+    {
+     "id": "probe",
+     "cut": "nine",
+     "args": {
+      "close": true
+     }
+    },
+    {
+     "id": "status",
+     "cut": "reaches"
+    }
+   ],
+   "text": [
+    {
+     "style": "date",
+     "text": "23 SEP 1999",
+     "at": "September",
+     "until": "reaches",
+     "pos": "tl"
+    },
+    {
+     "style": "place",
+     "text": "MARS",
+     "at": "Mars",
+     "until": "end",
+     "pos": "tl",
+     "dy": 6
+    },
+    {
+     "style": "red",
+     "text": "$327M PROBE. 9 MONTHS IN SPACE.",
+     "at": "nine",
+     "until": "end",
+     "pos": "bl"
+    }
+   ]
+  },
+  {
+   "key": "plan",
+   "en": "The plan is simple. Fire the engine, and slip into orbit about a hundred and fifty kilometres above the surface.",
+   "shots": [
+    {
+     "id": "altitude",
+     "args": {
+      "n": "150",
+      "ok": true
+     }
+    }
+   ],
+   "text": [
+    {
+     "style": "big",
+     "text": "150 KM",
+     "count": true,
+     "at": "hundred",
+     "until": "end",
+     "pos": "bl",
+     "dy": -11
+    },
+    {
+     "style": "src",
+     "text": "(NASA JPL, 1999)",
+     "at": "hundred+0.6",
+     "until": "end",
+     "pos": "bl",
+     "dy": 9
+    }
+   ]
+  },
+  {
+   "key": "low",
+   "en": "Instead, it comes in at fifty-seven. Far too low. The signal drops, and it's never heard from again.",
+   "shots": [
+    {
+     "id": "altitude",
+     "args": {
+      "n": "057",
+      "ok": false
+     }
+    },
+    {
+     "id": "signal",
+     "cut": "signal"
+    }
+   ],
+   "text": [
+    {
+     "style": "big",
+     "text": "57 KM",
+     "count": true,
+     "at": "fifty",
+     "until": "signal",
+     "pos": "bl",
+     "dy": -11
+    },
+    {
+     "style": "red",
+     "text": "TOO LOW",
+     "at": "Far",
+     "until": "signal",
+     "pos": "bl",
+     "dy": 9
+    },
+    {
+     "style": "red",
+     "text": "SIGNAL LOST",
+     "at": "drops",
+     "until": "end",
+     "pos": "tl"
+    }
+   ]
+  },
+  {
+   "key": "why",
+   "en": "The reason? One team's software sent the engine numbers in pounds. The other team's software read them as newtons.",
+   "shots": [
+    {
+     "id": "docs",
+     "args": {
+      "side": "a"
+     }
+    },
+    {
+     "id": "docs",
+     "cut": "other",
+     "args": {
+      "side": "b"
+     }
+    }
+   ],
+   "text": [
+    {
+     "style": "led",
+     "text": "POUNDS",
+     "at": "pounds",
+     "until": "other",
+     "pos": "bl"
+    },
+    {
+     "style": "led",
+     "text": "NEWTONS",
+     "at": "newtons",
+     "until": "end",
+     "pos": "br"
+    }
+   ]
+  },
+  {
+   "key": "cost",
+   "en": "Nobody converted them. A three hundred and twenty-seven million dollar mission, lost to a unit.",
+   "shots": [
+    {
+     "id": "cost"
+    }
+   ],
+   "sfx": [
+    {
+     "kind": "impact_soft",
+     "at": "lost",
+     "offset": -0.05
+    },
+    {
+     "kind": "swell",
+     "at": "lost"
+    }
+   ],
+   "text": [
+    {
+     "style": "led",
+     "text": "MISSION COST",
+     "at": "three",
+     "until": "lost",
+     "pos": "tl"
+    },
+    {
+     "style": "say",
+     "text": "lost | to a unit.",
+     "at": "lost",
+     "until": "end",
+     "pos": "bl",
+     "dy": 2
+    }
+   ]
+  },
+  {
+   "key": "end",
+   "en": "Would you have caught it?",
+   "shots": [
+    {
+     "id": "status",
+     "args": {
+      "end": true
+     }
+    }
+   ],
+   "text": [
+    {
+     "style": "head",
+     "text": "WOULD YOU | HAVE CAUGHT IT?",
+     "at": "Would",
+     "until": "it+0.9",
+     "pos": "c"
+    },
+    {
+     "style": "veil",
+     "text": "",
+     "at": "it+0.9",
+     "until": "end",
+     "pos": "c"
+    },
+    {
+     "style": "brand",
+     "text": "ERIKKOS.",
+     "at": "it+1.0",
+     "until": "end",
+     "pos": "c",
+     "dy": -8
+    },
+    {
+     "style": "sources",
+     "text": "SOURCE  NASA JPL MISHAP INVESTIGATION BOARD, 1999\n3D STAND-IN MODELS. ILLUSTRATIVE.",
+     "at": "it+1.2",
+     "until": "end",
+     "pos": "c",
+     "dy": 6
+    }
+   ]
+  }
+ ]
+}
